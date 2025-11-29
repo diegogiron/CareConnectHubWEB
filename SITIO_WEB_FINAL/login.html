@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - CareConnect</title>
+    
+    <!-- SEO optimizado para login -->
+    <meta name="description" content="Accede a tu cuenta de CareConnect para gestionar tus citas médicas, consultar tu historial clínico y conectar con profesionales de la salud.">
+    <meta name="keywords" content="login careconnect, iniciar sesión, acceso pacientes, portal médico">
+    
+    <!-- Bootstrap y dependencias -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Fuentes optimizadas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💙</text></svg>">
+    
+    <style>
+        body {
+            /* Imagen de fondo premium con overlay */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 119, 182, 0.4)), 
+                        url('https://images.unsplash.com/photo-1612348181203-d652f444c979?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Overlay animado con partículas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(50px, 50px) rotate(360deg); }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 10;
+            padding: 40px 0;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #02BFD8, #06D6A0, #0077B6);
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            background-color: rgba(249, 249, 249, 0.8);
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            border-color: #02BFD8;
+            box-shadow: 0 0 0 0.25rem rgba(2, 191, 216, 0.25);
+            background-color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #02BFD8, #0077B6);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0077B6, #005577);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 119, 182, 0.3);
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: none !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-brand, .navbar .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .navbar .btn-outline-primary {
+            color: white !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar .btn-outline-primary:hover {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            border-color: white !important;
+        }
+
+        .navbar .btn-primary {
+            background: rgba(2, 191, 216, 0.8) !important;
+            border-color: #02BFD8 !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        /* Animación de entrada */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Estados de carga */
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .loading .btn-primary {
+            position: relative;
+        }
+
+        .loading .btn-primary::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .login-card {
+                margin: 20px;
+                padding: 30px 25px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navegación transparente -->
+    <nav class="navbar navbar-expand-lg fixed-top" role="navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-heart-pulse-fill me-2" style="color: white;"></i> CareConnect
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="navbar-nav align-items-center gap-3">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                    <a class="nav-link" href="servicios.html">Servicios</a>
+                    <a class="nav-link" href="contacto.html">Contacto</a>
+                    <a href="login.html" class="btn btn-outline-primary rounded-pill px-4" aria-current="page">Ingresar</a>
+                    <a href="registro.html" class="btn btn-primary rounded-pill px-4 text-white">Registrarse</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal de login -->
+    <div class="login-container">
+        <div class="container">
+            <div class="text-center mb-5 fade-in-up">
+                <h1 class="text-white fw-bold mb-3 hero-title">Bienvenido de vuelta</h1>
+                <p class="text-white-50 fs-5 mb-0">Accede a tu portal de salud personal</p>
+            </div>
+            
+            <div class="login-card fade-in-up">
+                <!-- Header de la tarjeta -->
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 rounded-circle p-3 mb-3">
+                        <i class="bi bi-person-circle text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <h2 class="fw-bold text-primary mb-2">Iniciar Sesión</h2>
+                    <p class="text-muted">Ingresa tus credenciales para continuar</p>
+                </div>
+
+                <!-- Formulario de login mejorado -->
+                <form id="loginForm" action="dashboard.html" method="GET">
+                    <div class="mb-4">
+                        <label for="email" class="form-label text-muted fw-semibold">
+                            <i class="bi bi-envelope me-2"></i>Correo electrónico
+                        </label>
+                        <input type="email" 
+                               class="form-control" 
+                               id="email" 
+                               name="email"
+                               placeholder="ejemplo@correo.com" 
+                               value="demo@careconnect.com"
+                               required>
+                        <div class="form-text">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Usa: demo@careconnect.com para probar la plataforma
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label text-muted fw-semibold">
+                            <i class="bi bi-lock me-2"></i>Contraseña
+                        </label>
+                        <div class="position-relative">
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="password" 
+                                   name="password"
+                                   placeholder="••••••••" 
+                                   value="demo123"
+                                   required>
+                            <button type="button" 
+                                    class="btn btn-link position-absolute top-50 end-0 translate-middle-y text-muted"
+                                    id="togglePassword"
+                                    aria-label="Mostrar/ocultar contraseña">
+                                <i class="bi bi-eye" id="passwordIcon"></i>
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Contraseña demo: demo123
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Opciones adicionales -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="recordar">
+                            <label class="form-check-label text-muted" for="recordar">
+                                Recordar sesión
+                            </label>
+                        </div>
+                        <a href="#" class="text-primary text-decoration-none small fw-semibold" data-bs-toggle="modal" data-bs-target="#modalRecuperar">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+
+                    <!-- Botón de login principal -->
+                    <button type="submit" class="btn btn-primary w-100 py-3 mb-4 shadow-sm" id="loginBtn">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        <span id="loginText">Iniciar sesión</span>
+                    </button>
+
+                    <!-- Divisor -->
+                    <div class="text-center mb-4">
+                        <div class="position-relative">
+                            <hr class="text-muted">
+                            <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">
+                                o continúa con
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Login con redes sociales -->
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <button type="button" class="btn btn-outline-primary w-100 py-2">
+                                <i class="bi bi-google me-2"></i>Google
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn btn-outline-primary w-100 py-2">
+                                <i class="bi bi-facebook me-2"></i>Facebook
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Enlaces de registro -->
+                    <div class="text-center">
+                        <p class="mb-3">
+                            <span class="text-muted">¿No tienes cuenta?</span>
+                            <a href="registro.html" class="text-primary text-decoration-none fw-bold ms-1">
+                                Regístrate gratis
+                            </a>
+                        </p>
+                        
+                        <!-- Información de soporte -->
+                        <div class="border-top pt-3 mt-3">
+                            <small class="text-muted">
+                                ¿Necesitas ayuda? 
+                                <a href="tel:+576013000000" class="text-primary text-decoration-none">
+                                    <i class="bi bi-telephone me-1"></i>(601) 300 0000
+                                </a> |
+                                <a href="contacto.html" class="text-primary text-decoration-none">
+                                    Contáctanos
+                                </a>
+                            </small>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Indicadores de seguridad -->
+                <div class="mt-4 p-3 bg-light bg-opacity-50 rounded-3">
+                    <div class="d-flex align-items-center justify-content-center gap-4 small text-muted">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-shield-lock-fill text-success me-1"></i>
+                            <span>SSL Seguro</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i>
+                            <span>HIPAA Compliant</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-award-fill text-primary me-1"></i>
+                            <span>ISO 27001</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de recuperación de contraseña -->
+    <div class="modal fade" id="modalRecuperar" tabindex="-1" aria-labelledby="modalRecuperarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-primary" id="modalRecuperarLabel">
+                        <i class="bi bi-key me-2"></i>Recuperar Contraseña
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">
+                        Ingresa tu correo electrónico y te enviaremos las instrucciones 
+                        para restablecer tu contraseña.
+                    </p>
+                    <form id="recuperarForm">
+                        <div class="mb-3">
+                            <label for="emailRecuperar" class="form-label text-muted fw-semibold">
+                                Correo electrónico
+                            </label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   id="emailRecuperar" 
+                                   placeholder="tu@correo.com" 
+                                   required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-envelope me-2"></i>Enviar instrucciones
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer minimalista -->
+    <footer class="text-center py-3 mt-auto" style="background-color: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px);">
+        <div class="container">
+            <p class="text-white-50 mb-0">
+                <small>© 2025 CareConnect Hub - Todos los derechos reservados. | 
+                <a href="#" class="text-white-50">Términos</a> | 
+                <a href="#" class="text-white-50">Privacidad</a></small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Script específico para login -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle password visibility
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordField = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+
+            togglePassword.addEventListener('click', function() {
+                const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordField.setAttribute('type', type);
+                
+                // Cambiar icono
+                if (type === 'text') {
+                    passwordIcon.classList.remove('bi-eye');
+                    passwordIcon.classList.add('bi-eye-slash');
+                } else {
+                    passwordIcon.classList.remove('bi-eye-slash');
+                    passwordIcon.classList.add('bi-eye');
+                }
+            });
+
+            // Manejar envío del formulario
+            const loginForm = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+
+            loginForm.addEventListener('submit', function(e) {
+                // No prevenir el comportamiento por defecto para que funcione el redirect
+                
+                // Agregar estado de carga
+                loginBtn.classList.add('loading');
+                loginText.textContent = 'Verificando...';
+                loginBtn.disabled = true;
+
+                // Simular tiempo de carga antes del redirect
+                setTimeout(() => {
+                    // El formulario se enviará naturalmente después de esto
+                    CareConnect.mostrarNotificacion('¡Bienvenido de vuelta!', 'success');
+                }, 1000);
+            });
+
+            // Formulario de recuperación
+            const recuperarForm = document.getElementById('recuperarForm');
+            recuperarForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('emailRecuperar').value;
+                
+                // Simular envío
+                CareConnect.mostrarNotificacion(
+                    `Se han enviado las instrucciones a ${email}`, 
+                    'success'
+                );
+                
+                // Cerrar modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalRecuperar'));
+                modal.hide();
+                
+                // Limpiar formulario
+                recuperarForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>

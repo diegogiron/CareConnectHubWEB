@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Médicos - CareConnect</title>
+    
+    <!-- SEO optimizado para página de servicios -->
+    <meta name="description" content="Descubre los servicios médicos digitales de CareConnect: telemedicina, gestión de citas, historial digital y red de especialistas verificados.">
+    <meta name="keywords" content="servicios médicos, telemedicina Colombia, citas médicas online, especialistas médicos">
+    
+    <!-- Bootstrap y dependencias -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💙</text></svg>">
+</head>
+<body>
+    
+    <!-- Navegación principal -->
+    <nav class="navbar navbar-expand-lg header fixed-top" role="navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-heart-pulse-fill me-2" style="color: #02BFD8;" aria-hidden="true"></i> CareConnect
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="navbar-nav align-items-center gap-3">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                    <a class="nav-link active fw-bold" href="servicios.html" aria-current="page">Servicios</a>
+                    <a class="nav-link" href="contacto.html">Contacto</a>
+                    <a href="login.html" class="btn btn-outline-primary rounded-pill px-4">Ingresar</a>
+                    <a href="registro.html" class="btn btn-primary rounded-pill px-4 text-white">Registrarse</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero de servicios -->
+    <section class="mt-5 pt-5 mb-5">
+        <div class="container fade-in">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="text-primary mb-3 fw-bold">Servicios médicos que revolucionan tu salud</h1>
+                    <p class="text-muted fs-5 mb-4">
+                        Descubre cómo la tecnología médica moderna puede mejorar tu experiencia de salud. 
+                        Cada servicio está diseñado pensando en tu comodidad y bienestar.
+                    </p>
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="d-flex align-items-center text-success">
+                            <i class="bi bi-shield-check-fill me-2"></i>
+                            <small class="fw-semibold">100% Certificado</small>
+                        </div>
+                        <div class="d-flex align-items-center text-info">
+                            <i class="bi bi-clock-fill me-2"></i>
+                            <small class="fw-semibold">Disponible 24/7</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600&h=400&fit=crop" 
+                         alt="Profesionales médicos utilizando tecnología moderna para atención al paciente" 
+                         class="img-fluid rounded-4 shadow-lg"
+                         loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de servicios mejorado -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <!-- Servicio 1: Telemedicina Premium -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-4 h-100 card-hover shadow-sm border-0 position-relative">
+                    <!-- Etiqueta de popularidad -->
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="badge bg-success rounded-pill">Más popular</span>
+                    </div>
+                    
+                    <div class="icon-circle mb-3">
+                        <i class="bi bi-camera-video"></i>
+                    </div>
+                    <h3 class="h5 text-primary fw-bold">Telemedicina Premium</h3>
+                    <p class="text-muted mb-4 flex-grow-1">
+                        Consultas médicas virtuales de alta calidad con profesionales certificados. 
+                        Video HD, chat seguro y prescripciones digitales válidas.
+                    </p>
+                    
+                    <!-- Lista de características -->
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Video consulta HD</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Chat encriptado</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Recetas digitales</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Grabación autorizada</li>
+                    </ul>
+                    
+                    <img src="https://images.unsplash.com/photo-1576091160550-2187d80a02ff?w=400" 
+                         alt="Interfaz de videoconsulta médica en dispositivo móvil" 
+                         class="service-img-card mb-3">
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small">Desde</span>
+                            <span class="h5 text-primary fw-bold mb-0">$25.000</span>
+                        </div>
+                        <a href="registro.html" class="btn btn-primary w-100 rounded-pill">
+                            Agendar consulta
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 2: Gestión Inteligente de Citas -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-4 h-100 card-hover shadow-sm border-0">
+                    <div class="icon-circle mb-3">
+                        <i class="bi bi-calendar-range"></i>
+                    </div>
+                    <h3 class="h5 text-primary fw-bold">Gestión Inteligente de Citas</h3>
+                    <p class="text-muted mb-4 flex-grow-1">
+                        Sistema avanzado de agendamiento con IA que encuentra el mejor horario 
+                        para ti y tu médico. Recordatorios automáticos incluidos.
+                    </p>
+                    
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Agendamiento 24/7</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Recordatorios SMS</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Reprogramación fácil</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Sincronización calendario</li>
+                    </ul>
+                    
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=400" 
+                         alt="Calendario digital inteligente mostrando disponibilidad médica" 
+                         class="service-img-card mb-3">
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small">Incluido</span>
+                            <span class="h5 text-success fw-bold mb-0">Gratis</span>
+                        </div>
+                        <a href="registro.html" class="btn btn-outline-primary w-100 rounded-pill">
+                            Empezar ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 3: Expediente Médico Digital -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-4 h-100 card-hover shadow-sm border-0">
+                    <div class="icon-circle mb-3">
+                        <i class="bi bi-file-medical"></i>
+                    </div>
+                    <h3 class="h5 text-primary fw-bold">Expediente Digital Seguro</h3>
+                    <p class="text-muted mb-4 flex-grow-1">
+                        Tu historial médico completo en la nube con máxima seguridad. 
+                        Acceso instantáneo a exámenes, diagnósticos y evolución clínica.
+                    </p>
+                    
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Almacenamiento seguro</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Acceso 24/7</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Compartir con médicos</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Backup automático</li>
+                    </ul>
+                    
+                    <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=400" 
+                         alt="Interfaz digital mostrando historial médico organizado y seguro" 
+                         class="service-img-card mb-3">
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small">Mensual</span>
+                            <span class="h5 text-primary fw-bold mb-0">$9.000</span>
+                        </div>
+                        <a href="registro.html" class="btn btn-outline-primary w-100 rounded-pill">
+                            Ver demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 4: Red de Especialistas -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-4 h-100 card-hover shadow-sm border-0 position-relative">
+                    <!-- Etiqueta de calidad -->
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="badge bg-warning text-dark rounded-pill">Premium</span>
+                    </div>
+                    
+                    <div class="icon-circle mb-3">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h3 class="h5 text-primary fw-bold">Red de Especialistas</h3>
+                    <p class="text-muted mb-4 flex-grow-1">
+                        Acceso directo a más de 500 especialistas verificados en 30+ áreas médicas. 
+                        Interconsultas coordinadas y atención multidisciplinaria.
+                    </p>
+                    
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 500+ especialistas</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 30+ especialidades</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Certificación verificada</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Interconsultas directas</li>
+                    </ul>
+                    
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400" 
+                         alt="Equipo diverso de especialistas médicos profesionales" 
+                         class="service-img-card mb-3">
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small">Por consulta</span>
+                            <span class="h5 text-primary fw-bold mb-0">$45.000</span>
+                        </div>
+                        <a href="registro.html" class="btn btn-primary w-100 rounded-pill">
+                            Buscar especialista
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de testimonios mejorada -->
+    <section class="container mb-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Lo que dicen nuestros pacientes</h2>
+            <p class="text-muted fs-5">Testimonios reales de personas que han transformado su experiencia de salud</p>
+        </div>
+        
+        <div id="carouselTestimonios" class="carousel slide carousel-testimonial shadow-lg" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner text-center">
+                <!-- Testimonio 1 -->
+                <div class="carousel-item active">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" 
+                                 alt="María González, paciente satisfecha" 
+                                 class="rounded-circle mb-3 border border-4 border-white shadow-lg" 
+                                 width="120" height="120">
+                            <h5 class="text-primary fw-bold">María González</h5>
+                            <small class="text-muted">Paciente desde 2023</small>
+                            <div class="text-warning mt-2">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8 text-start">
+                            <blockquote class="blockquote mb-0">
+                                <p class="fs-5 mb-3">
+                                    "CareConnect cambió completamente mi experiencia médica. Pude agendar mi cita con el cardiólogo 
+                                    en menos de 5 minutos, desde la comodidad de mi casa. La telemedicina es increíble, 
+                                    me siento como si estuviera en el consultorio."
+                                </p>
+                                <footer class="blockquote-footer">
+                                    <small class="text-muted">
+                                        Consulta de cardiología • <cite title="Ubicación">Bogotá, Colombia</cite>
+                                    </small>
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="carousel-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                                 alt="Juan Carlos Ramírez, paciente satisfecho" 
+                                 class="rounded-circle mb-3 border border-4 border-white shadow-lg" 
+                                 width="120" height="120">
+                            <h5 class="text-primary fw-bold">Juan Carlos Ramírez</h5>
+                            <small class="text-muted">Padre de familia</small>
+                            <div class="text-warning mt-2">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8 text-start">
+                            <blockquote class="blockquote mb-0">
+                                <p class="fs-5 mb-3">
+                                    "Como padre de tres niños, el historial digital de CareConnect es una bendición. 
+                                    Tengo todas las vacunas, recetas y reportes médicos de mis hijos organizados en un solo lugar. 
+                                    ¡Ya no pierdo más tiempo buscando papeles!"
+                                </p>
+                                <footer class="blockquote-footer">
+                                    <small class="text-muted">
+                                        Pediatría familiar • <cite title="Ubicación">Medellín, Colombia</cite>
+                                    </small>
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="carousel-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" 
+                                 alt="Luisa Fernanda Torres, paciente satisfecha" 
+                                 class="rounded-circle mb-3 border border-4 border-white shadow-lg" 
+                                 width="120" height="120">
+                            <h5 class="text-primary fw-bold">Luisa Fernanda Torres</h5>
+                            <small class="text-muted">Profesional independiente</small>
+                            <div class="text-warning mt-2">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8 text-start">
+                            <blockquote class="blockquote mb-0">
+                                <p class="fs-5 mb-3">
+                                    "La dermatóloga que encontré a través de CareConnect es excepcional. 
+                                    El proceso de búsqueda fue súper fácil, pude ver su perfil completo, 
+                                    certificaciones y opiniones de otros pacientes. ¡Excelente servicio!"
+                                </p>
+                                <footer class="blockquote-footer">
+                                    <small class="text-muted">
+                                        Consulta dermatológica • <cite title="Ubicación">Cali, Colombia</cite>
+                                    </small>
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controles del carrusel -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestimonios" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-primary rounded-circle p-3 shadow" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselTestimonios" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-primary rounded-circle p-3 shadow" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+            
+            <!-- Indicadores -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselTestimonios" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carouselTestimonios" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carouselTestimonios" data-bs-slide-to="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de partners/clientes -->
+    <section class="container py-5 text-center">
+        <div class="mb-5">
+            <h3 class="text-primary fw-bold mb-3">Instituciones que confían en nosotros</h3>
+            <p class="text-muted">Alianzas estratégicas con las mejores entidades de salud del país</p>
+        </div>
+        
+        <div class="row align-items-center justify-content-center g-4">
+            <div class="col-lg-2 col-md-3 col-4">
+                <div class="client-logo-container p-3">
+                    <div class="h4 text-secondary fw-bold client-logo">
+                        <i class="bi bi-heart-pulse-fill text-success"></i> Health & Hope
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4">
+                <div class="client-logo-container p-3">
+                    <div class="h4 text-secondary fw-bold client-logo">
+                        <i class="bi bi-shield-plus text-success"></i> MediGuard
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4">
+                <div class="client-logo-container p-3">
+                    <div class="h4 text-secondary fw-bold client-logo">
+                        <i class="bi bi-flower1 text-success"></i> Vitality
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4">
+                <div class="client-logo-container p-3">
+                    <div class="h4 text-secondary fw-bold client-logo">
+                        <i class="bi bi-hospital text-success"></i> Clinicus
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4">
+                <div class="client-logo-container p-3">
+                    <div class="h4 text-secondary fw-bold client-logo">
+                        <i class="bi bi-bandaid text-success"></i> WellCare
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to action final -->
+    <section class="bg-white py-5">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title mb-4">¿Listo para transformar tu experiencia de salud?</h2>
+                    <p class="fs-5 text-muted mb-5">
+                        Únete a más de 15,000 colombianos que ya disfrutan de servicios médicos modernos, 
+                        seguros y accesibles las 24 horas del día.
+                    </p>
+                    
+                    <div class="d-flex gap-3 justify-content-center flex-wrap mb-4">
+                        <a href="registro.html" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Comenzar ahora
+                        </a>
+                        <a href="contacto.html" class="btn btn-outline-primary btn-lg rounded-pill px-5">
+                            <i class="bi bi-chat-dots me-2"></i>Hablar con un asesor
+                        </a>
+                    </div>
+                    
+                    <div class="d-flex justify-content-center gap-4 text-muted small">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Sin permanencia
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Cancela cuando quieras
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Primera consulta gratis
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-dark">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-4 mb-4 text-start">
+                    <h5>CareConnect Hub</h5>
+                    <p>Transformando la atención médica con tecnología humana y accesible.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Enlaces Útiles</h5>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="contacto.html">Contacto</a>
+                    <a href="login.html">Iniciar sesión</a>
+                </div>
+                <div class="col-md-4 mb-4 text-end">
+                    <h5>Soporte</h5>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i> +57 (601) 300 0000</p>
+                    <p><i class="bi bi-envelope me-2"></i> soporte@careconnect.com</p>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="mt-3 mb-0">© 2025 CareConnect Hub. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+/* 
+=====================================
+CARECONNECT - SISTEMA DE SALUD DIGITAL
+Desarrollado para mejorar la experiencia 
+del paciente y profesionales médicos
+=====================================
+*/
+
+/* Variables de colores basadas en psicología del color para salud */
+:root {
+    --azul-cyan: #02BFD8;        /* Color principal - transmite confianza */
+    --azul-oscuro: #0077B6;      /* Color secundario - profesionalismo */
+    --verde-salud: #06D6A0;      /* Verde médico - tranquilidad */
+    --gris-fondo: #F9F9F9;       /* Fondo neutro - limpieza */
+    --texto-oscuro: #333333;      /* Legibilidad óptima */
+    --blanco: #FFFFFF;
+    --rojo-urgencia: #E74C3C;     /* Para alertas médicas */
+    --amarillo-aviso: #F39C12;    /* Para notificaciones */
+    --sombra-suave: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Reset y configuración base mejorada */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+    font-family: 'Inter', 'Open Sans', sans-serif; 
+    background-color: var(--gris-fondo); 
+    color: var(--texto-oscuro); 
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Tipografía mejorada para mejor lectura médica */
+h1, h2, h3, h4, h5, h6 { 
+    font-family: 'Roboto', sans-serif; 
+    font-weight: 700; 
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Header fijo profesional */
+.header { 
+    background: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(10px);
+    box-shadow: var(--sombra-suave); 
+    padding: 15px 0;
+    position: relative;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--azul-cyan), var(--verde-salud));
+    opacity: 0.3;
+}
+
+.navbar-brand { 
+    font-size: 24px; 
+    font-weight: bold; 
+    color: var(--azul-oscuro) !important;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+/* Efectos hover modernos con mejor performance */
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #eee;
+    overflow: hidden;
+    position: relative;
+    background: white;
+}
+
+.card-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(2, 191, 216, 0.1), transparent);
+    transition: left 0.5s ease;
+    z-index: 1;
+}
+
+.card-hover:hover::before {
+    left: 100%;
+}
+
+.card-hover:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 119, 182, 0.15);
+    border-color: var(--azul-cyan);
+}
+
+/* Hero section con animaciones */
+.hero-full {
+    background: linear-gradient(135deg, #02BFD8 0%, #0077B6 70%, #005577 100%);
+    color: white;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-full::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s infinite linear;
+    opacity: 0.3;
+}
+
+@keyframes float {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.hero-full h1 { 
+    font-size: clamp(2.5rem, 5vw, 3.5rem); 
+    text-shadow: 0 3px 15px rgba(0,0,0,0.2);
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-img-container { 
+    position: relative; 
+    z-index: 2;
+    animation: fadeInRight 1.2s ease;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Imágenes de servicios mejoradas */
+.service-img-card {
+    height: 160px;
+    width: 100%;
+    object-fit: cover;
+    margin-top: 15px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+.service-img-card:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2) contrast(1.2);
+}
+
+/* Iconos circulares con efectos avanzados */
+.icon-circle {
+    width: 70px; 
+    height: 70px;
+    background: linear-gradient(135deg, rgba(6, 214, 160, 0.15), rgba(6, 214, 160, 0.25));
+    border: 2px solid rgba(6, 214, 160, 0.3);
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    color: var(--verde-salud);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.icon-circle::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(6, 214, 160, 0.4), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.icon-circle:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 20px rgba(6, 214, 160, 0.3);
+}
+
+.icon-circle:hover::before {
+    transform: translateX(100%);
+}
+
+/* Carrusel de testimonios mejorado */
+.carousel-testimonial { 
+    background: linear-gradient(135deg, #E6F4FF, #F0F9FF); 
+    border-radius: 20px; 
+    padding: 50px; 
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-testimonial::before {
+    content: '❝';
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    font-size: 4rem;
+    color: var(--azul-cyan);
+    opacity: 0.3;
+}
+
+/* Logos de clientes con mejor presentación */
+.client-logo { 
+    opacity: 0.6; 
+    filter: grayscale(100%); 
+    transition: all 0.3s ease; 
+    max-height: 50px;
+    cursor: pointer;
+}
+
+.client-logo:hover { 
+    opacity: 1; 
+    filter: grayscale(0%); 
+    transform: scale(1.15);
+}
+
+/* Sidebar mejorado con gradientes sutiles */
+.wrapper { 
+    display: flex; 
+    width: 100%; 
+    min-height: 100vh;
+}
+
+.sidebar { 
+    min-width: 280px; 
+    max-width: 280px; 
+    min-height: 100vh; 
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFE 100%);
+    border-right: 1px solid #E5E9F2; 
+    position: sticky; 
+    top: 0;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.06);
+    z-index: 100;
+}
+
+.sidebar a { 
+    padding: 20px 25px; 
+    display: block; 
+    color: var(--texto-oscuro); 
+    font-weight: 500; 
+    border-left: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+    margin: 2px 0;
+    border-radius: 0 25px 25px 0;
+    transition: all 0.3s ease;
+}
+
+.sidebar a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul-cyan), var(--azul-oscuro));
+    transition: width 0.3s ease;
+    z-index: -1;
+}
+
+.sidebar a:hover::before {
+    width: 100%;
+}
+
+.sidebar a:hover { 
+    color: white;
+    transform: translateX(8px);
+    box-shadow: 0 5px 15px rgba(0, 119, 182, 0.3);
+}
+
+.sidebar a.active { 
+    background: linear-gradient(90deg, var(--azul-cyan), var(--azul-oscuro)); 
+    color: white; 
+    border-left-color: transparent;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 119, 182, 0.3);
+}
+
+.sidebar a i {
+    width: 20px;
+    text-align: center;
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+/* Área de contenido principal */
+.content { 
+    width: 100%; 
+    padding: 40px; 
+    background: var(--gris-fondo);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Footer profesional con gradiente */
+.footer-dark { 
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D3436 100%); 
+    color: #bbb; 
+    padding: 60px 0 20px 0; 
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.footer-dark::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul-cyan), var(--verde-salud), var(--azul-cyan));
+}
+
+.footer-dark h5 { 
+    color: white; 
+    margin-bottom: 25px; 
+    position: relative;
+    font-size: 1.2rem;
+}
+
+.footer-dark h5::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background: var(--azul-cyan);
+    border-radius: 1px;
+}
+
+.footer-dark a { 
+    color: #bbb; 
+    display: block; 
+    margin-bottom: 12px; 
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 0;
+    font-size: 0.95rem;
+}
+
+.footer-dark a:hover { 
+    color: var(--azul-cyan); 
+    padding-left: 15px;
+    transform: translateX(5px);
+} 
+
+.footer-dark a::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-size: 0.7rem;
+}
+
+.footer-dark a:hover::before {
+    opacity: 1;
+    left: 0;
+}
+
+/* Botones personalizados premium */
+.btn-light-custom { 
+    background: linear-gradient(135deg, white, #f8f9fa); 
+    color: var(--azul-oscuro); 
+    font-weight: bold; 
+    border: 2px solid transparent; 
+    padding: 15px 35px; 
+    border-radius: 50px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-light-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transition: left 0.5s;
+}
+
+.btn-light-custom:hover::before {
+    left: 100%;
+}
+
+.btn-light-custom:hover { 
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef); 
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    color: var(--azul-oscuro);
+}
+
+/* Títulos de sección con líneas decorativas */
+.section-title { 
+    color: var(--azul-oscuro); 
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 60%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--azul-cyan), var(--verde-salud));
+    border-radius: 2px;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -12px;
+    width: 30%;
+    height: 2px;
+    background: var(--azul-oscuro);
+    border-radius: 1px;
+}
+
+/* Formularios premium */
+.form-control {
+    border: 2px solid #E5E9F2;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #FAFBFC;
+    position: relative;
+}
+
+.form-control:focus {
+    border-color: var(--azul-cyan);
+    box-shadow: 0 0 0 0.25rem rgba(2, 191, 216, 0.15);
+    background: white;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* Estados y alertas médicas */
+.alert-success {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    border-left: 5px solid #28a745;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border-left: 5px solid var(--amarillo-aviso);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    border-left: 5px solid var(--rojo-urgencia);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+/* Animaciones de carga médica */
+.loading-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--azul-cyan);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 30px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Mejoras responsivas */
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        min-width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+    
+    .hero-full h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-full {
+        padding: 80px 0;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Efectos de entrada suaves */
+.fade-in {
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.slide-up {
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mejoras en accesibilidad */
+.btn:focus,
+.form-control:focus {
+    outline: 3px solid rgba(2, 191, 216, 0.5);
+    outline-offset: 2px;
+}
+
+/* Estados hover para móvil */
+@media (hover: hover) {
+    .card-hover:hover {
+        transform: translateY(-10px) scale(1.02);
+    }
+}
+
+/* Optimización de rendimiento */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
